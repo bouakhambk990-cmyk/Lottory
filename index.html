@@ -872,8 +872,19 @@
       <button class="btn compact" id="copySummaryBtn2" type="button">📋 ກັອບປີ້</button>
       <button class="mini-btn" id="saveBillImgBtn" type="button" style="display:none;">💾 ບັນທຶກເປັນຮູບ</button>
       <button class="mini-btn" id="toggleBillBtn" type="button" style="display:none;">🧾 ເບິ່ງໃບບີນ</button>
+      <button class="mini-btn" id="cancelBillOpenBtn" type="button">🗑️ ຍົກເລີກບີນ</button>
     </div>
     <div class="sheet-status compact" id="sheetStatus"></div>
+    <div id="cancelBillForm" style="display:none;margin-top:10px;padding:10px;border:1px dashed var(--line-soft);border-radius:10px;">
+      <div style="font-weight:700;margin-bottom:8px;">🗑️ ຍົກເລີກບີນ (ລຶບແຖວອອກຈາກ Google Sheet — ຍົກເລີກໄດ້ສະເພາະບີນທີ່ອອກມື້ນີ້)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <select id="cancelBillCur"><option value="lak">ກີບ (LAK)</option><option value="thb">ບາດ (THB)</option></select>
+        <input type="date" id="cancelBillDate">
+        <input type="text" id="cancelBillNo" inputmode="numeric" placeholder="ເລກທີ່ບີນ" style="width:110px;">
+        <button type="button" class="btn compact" id="cancelBillGoBtn">ຍົກເລີກບີນ</button>
+      </div>
+      <div class="sheet-status compact" id="cancelBillStatus" style="margin-top:8px;"></div>
+    </div>
     <button type="button" class="mini-btn gold" id="pendingBillsBadge" style="display:none;margin-top:8px;"></button>
     <div id="billReceiptWrap" style="display:none;margin-top:10px;"></div>
   </div>
@@ -2291,6 +2302,67 @@
       });
     }
 
+    // ---------- ຍົກເລີກບີນ (ລຶບແຖວອອກຈາກ Google Sheet) ----------
+    (function wireCancelBill(){
+      var openBtn = document.getElementById('cancelBillOpenBtn');
+      var form = document.getElementById('cancelBillForm');
+      var curSel = document.getElementById('cancelBillCur');
+      var dateIn = document.getElementById('cancelBillDate');
+      var noIn = document.getElementById('cancelBillNo');
+      var goBtn = document.getElementById('cancelBillGoBtn');
+      var cst = document.getElementById('cancelBillStatus');
+      if(!openBtn || !form || !goBtn) return;
+      openBtn.addEventListener('click', function(){
+        var show = form.style.display === 'none';
+        form.style.display = show ? 'block' : 'none';
+        if(show){ dateIn.value = billDateStr(new Date()); cst.textContent = ''; noIn.focus(); }
+      });
+      goBtn.addEventListener('click', function(){
+        var billNo = parseInt(String(noIn.value || '').trim(), 10);
+        var dateStr = dateIn.value;
+        var today = billDateStr(new Date());
+        var currency = curSel.value;
+        var billTab = (currency === 'thb') ? 'Bills_THB' : 'Bills';
+        var curLabel = (currency === 'thb') ? 'ບາດ' : 'ກີບ';
+        if(!billNo || billNo < 1){ cst.textContent = '❌ ໃສ່ເລກທີ່ບີນໃຫ້ຖືກຕ້ອງ'; return; }
+        if(!dateStr){ cst.textContent = '❌ ເລືອກວັນທີ'; return; }
+        if(dateStr !== today){ cst.textContent = '❌ ຍົກເລີກໄດ້ສະເພາະບີນທີ່ອອກມື້ນີ້ (' + today + ') ເທົ່ານັ້ນ'; return; }
+        if(!(SHEETS_ENABLED && currentUser && currentUser.sheetUrl && /\/exec$/.test((CONFIG.WEBAPP_URL||'').trim()))){
+          cst.textContent = '❌ ຍັງເຊື່ອມຕໍ່ Google Sheet ບໍ່ໄດ້'; return;
+        }
+        var base = { token: CONFIG.SHARED_TOKEN, action: 'cancelBill', sheetUrl: currentUser.sheetUrl, billTab: billTab,
+          dateStr: dateStr, todayStr: today, billNo: billNo, username: currentUser.username };
+        goBtn.disabled = true;
+        cst.textContent = 'ກຳລັງຄົ້ນຫາບີນ...';
+        var look = {}; for(var k in base) look[k] = base[k]; look.dryRun = true;
+        gsPost(look).then(function(res){
+          if(!res || !res.ok){ goBtn.disabled = false; cst.textContent = '❌ ' + ((res && res.error) || 'ຄົ້ນຫາບີນບໍ່ສຳເລັດ'); return null; }
+          var p = res.preview || {};
+          var msg = 'ຢືນຢັນຍົກເລີກບີນ #' + billNo + ' (' + curLabel + ')?\n' +
+            'ວັນທີ ' + dateStr + ' ເວລາ ' + (p.timeStr || '-') + '\n' +
+            'ລວມຍອດ ' + KIP(p.total || 0) + ' ' + curLabel + '\n\n' +
+            'ແຖວນີ້ຈະຖືກລຶບອອກຈາກ Google Sheet ແລະ ກູ້ຄືນບໍ່ໄດ້';
+          if(!window.confirm(msg)){ goBtn.disabled = false; cst.textContent = 'ຍົກເລີກການລຶບແລ້ວ — ບີນຍັງຢູ່ຄືເກົ່າ'; return null; }
+          cst.textContent = 'ກຳລັງລຶບບີນ...';
+          var del = {}; for(var k2 in base) del[k2] = base[k2]; del.dryRun = false;
+          return gsPostOnce(del);
+        }).then(function(res){
+          if(res === null || res === undefined) return;
+          goBtn.disabled = false;
+          if(!res.ok){ cst.textContent = '❌ ' + (res.error || 'ລຶບບີນບໍ່ສຳເລັດ'); return; }
+          if(res.requestId){
+            setPendingBills(getPendingBills().filter(function(pb){ return pb.requestId !== res.requestId; }));
+            updatePendingBillsBadge();
+          }
+          noIn.value = '';
+          cst.textContent = '✅ ລຶບບີນ #' + billNo + ' (' + curLabel + ') ອອກຈາກ Google Sheet ແລ້ວ — ກົດ "ຄິດໄລ່ + ບັນທຶກ ຍອດຮັບ-ສົ່ງ" ໃໝ່ເພື່ອອັບເດດ Summary';
+        }).catch(function(err){
+          goBtn.disabled = false;
+          cst.textContent = '❌ ' + (err && err.message ? err.message : String(err));
+        });
+      });
+    })();
+
     function wireCopyBtn(id){
       var btn = document.getElementById(id);
       if(!btn) return;
@@ -3506,6 +3578,7 @@
     '    if(body.token !== SHARED_TOKEN) return json_({ ok:false, error:"bad token" });',
     '    if(body.action === "sendTotal") return json_(sendTotal_(body));',
     '    if(body.action === "issueBill") return json_(issueBill_(body));',
+    '    if(body.action === \"cancelBill\") return json_(cancelBill_(body));',
     '    if(body.action === "searchBills") return json_(searchBills_(body));',
     '    if(body.action === "saveWinResult") return json_(saveWinResult_(body));',
     '    if(body.action === "getWinResult") return json_(getWinResult_(body));',
@@ -3672,6 +3745,48 @@
     '    }',
     '  }catch(err){',
     '    return { ok:false, error:"ອອກບີນບໍ່ສຳເລັດ: " + String(err && err.message ? err.message : err) };',
+    '  }',
+    '}',
+    '',
+    'function cancelBill_(body){',
+    '  try{',
+    '    if(!body.sheetUrl) return { ok:false, error:\"ບໍ່ພົບ Google Sheet URL ຂອງຜູ້ໃຊ້ນີ້\" };',
+    '    if(!body.dateStr || !body.todayStr || String(body.dateStr) !== String(body.todayStr)){',
+    '      return { ok:false, error:\"ຍົກເລີກໄດ້ສະເພາະບີນທີ່ອອກມື້ນີ້ເທົ່ານັ້ນ\" };',
+    '    }',
+    '    var billNo = Number(body.billNo);',
+    '    if(!billNo || billNo < 1) return { ok:false, error:\"ເລກທີ່ບີນບໍ່ຖືກຕ້ອງ\" };',
+    '    var sheetId = extractSheetId_(body.sheetUrl);',
+    '    if(!sheetId) return { ok:false, error:\"ອ່ານ Google Sheet ID ຈາກ URL ບໍ່ໄດ້\" };',
+    '    var ss;',
+    '    try{ ss = SpreadsheetApp.openById(sheetId); }catch(openErr){',
+    '      return { ok:false, error:\"ເປີດຊີດບໍ່ໄດ້: \" + String(openErr && openErr.message ? openErr.message : openErr) };',
+    '    }',
+    '    var sh = ss.getSheetByName(body.billTab || \"Bills\");',
+    '    if(!sh) return { ok:false, error:\"ບໍ່ພົບແທັບບີນໃນ Sheet\" };',
+    '    var lock = LockService.getScriptLock();',
+    '    try{ lock.waitLock(30000); }catch(lockErr){',
+    '      return { ok:false, error:\"ລະບົບກຳລັງບັນທຶກຢູ່ພ້ອມກັນ, ລອງໃໝ່ອີກຄັ້ງ\" };',
+    '    }',
+    '    try{',
+    '      var lastRow = sh.getLastRow();',
+    '      if(lastRow < 2) return { ok:false, error:\"ບໍ່ພົບບີນເລກທີ່ \" + billNo + \" ຂອງວັນທີ \" + body.dateStr };',
+    '      var rows = sh.getRange(2,1,lastRow-1,8).getValues();',
+    '      var idx = -1;',
+    '      for(var i=0;i<rows.length;i++){',
+    '        if(normDate_(rows[i][0]) === String(body.dateStr) && Number(rows[i][2]) === billNo){ idx = i; break; }',
+    '      }',
+    '      if(idx < 0) return { ok:false, error:\"ບໍ່ພົບບີນເລກທີ່ \" + billNo + \" ຂອງວັນທີ \" + body.dateStr };',
+    '      var row = rows[idx];',
+    '      var preview = { timeStr: normTime_(row[1]), username: String(row[3]||\"\"), total: Number(row[6]) || 0 };',
+    '      if(body.dryRun) return { ok:true, preview: preview };',
+    '      sh.deleteRow(idx + 2);',
+    '      return { ok:true, deleted:true, requestId: String(row[7]||\"\") };',
+    '    } finally {',
+    '      lock.releaseLock();',
+    '    }',
+    '  }catch(err){',
+    '    return { ok:false, error:\"ຍົກເລີກບີນບໍ່ສຳເລັດ: \" + String(err && err.message ? err.message : err) };',
     '  }',
     '}',
     '',
