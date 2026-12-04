@@ -600,6 +600,44 @@
   @media (max-width:520px){ .bill-grid{grid-template-columns:1fr;} }
 
   /* ---- ຕາຕະລາງເລກ + ຈຳກັດວົງເງິນ (Number Board) ---- */
+  /* ---- ຕາຕະລາງເລກ: ສະຫລຸບຍອດ + ອັນດັບ ບົນ/ລ່າງ (ກີບ/ບາດ) ---- */
+  .bo-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;}
+  .bo-card{background:var(--panel-alt);border:1px solid var(--line-soft);border-radius:12px;padding:12px;min-width:0;}
+  .bo-card-lbl{font-size:12px;color:var(--cream-dim);}
+  .bo-card-val{font-size:20px;font-weight:800;color:var(--gold-bright);margin:4px 0 6px;word-break:break-all;}
+  .bo-card-val span{font-size:12px;font-weight:600;color:var(--cream-dim);}
+  .bo-card-sub{display:flex;justify-content:space-between;font-size:13px;color:var(--cream-dim);border-top:1px dotted var(--line-soft);padding-top:4px;margin-top:4px;gap:6px;}
+  .bo-card-sub b{color:var(--cream);}
+  .bo-controls{align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .bo-controls label{font-size:12px;color:var(--cream-dim);}
+  .bo-table-wrap{margin:10px 0 14px;}
+  .bo-table-wrap{background:var(--panel-alt);border:1px solid var(--line-soft);border-radius:14px;padding:10px 8px;}
+  .bo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px;}
+  .bo-table-title{font-weight:800;font-size:16px;}
+  .bo-table-sub{font-size:12px;color:var(--cream-dim);margin-top:2px;}
+  .bo-full-btn{flex-shrink:0;background:transparent;color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .bo-scroll{overflow-x:auto;border:1px solid var(--line-soft);border-radius:10px;}
+  .bo-table{width:100%;min-width:0;border-collapse:collapse;font-size:13px;}
+  .bo-table thead th{padding:6px 6px;border-top:none;white-space:nowrap;}
+  .bo-table tbody td{padding:8px 6px;white-space:nowrap;}
+  .bo-table th:nth-child(1),.bo-table td:nth-child(1){width:1%;}
+  .bo-table th:nth-child(2),.bo-table td:nth-child(2){width:1%;}
+  .bo-table td.bo-amt{font-size:11.5px;letter-spacing:-.3px;}
+  .bo-table thead th{font-size:11px;padding:6px 3px;}
+  .bo-table tbody td{padding:8px 3px;}
+  .bo-table td.bo-num{font-size:15px;}
+  .bo-table td.bo-rank{font-size:12px;padding-left:4px;}
+  .bo-table th{font-size:12px;color:var(--cream-dim);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line-soft);}
+  .bo-table th.right,.bo-table td.right{text-align:right;}
+  .bo-table td{padding:8px;border-bottom:1px solid var(--line-soft);}
+  .bo-rank{color:var(--cream-dim);width:44px;}
+  .bo-num{font-weight:800;font-size:16px;}
+  .bo-zero{color:var(--cream-dim);}
+  .bo-click{cursor:pointer;}
+  .bo-warn{color:#f59e0b;font-weight:700;}
+  .bo-danger{color:#ef4444;font-weight:800;}
+  .bo-more{font-size:12px;color:var(--cream-dim);margin-top:6px;}
+
   .board-panel h2{margin-bottom:4px;}
   .board-sub{font-size:12.5px;color:var(--cream-dim);margin:0 0 14px;}
   .board-input-row textarea{
@@ -791,7 +829,7 @@
         <code>20*10</code> ແຍກ 2 ລາຄາໃນຊຸດດຽວ. ໃສ່ <code>ບລ</code> ຫຼື <code>ບົນ-ລ່າງ</code> ໃນແຖວ (ຫຼືແຖວແຍກຕໍ່ທ້າຍ) ເພື່ອຄູນ 2 ສະເພາະຊຸດເລກ 2 ໂຕ.
       </p>
       <p>
-        <b>ຄັ່ນລາຄາດ້ວຍ x:</b> ຖ້າໃຊ້ <code>x</code> ແທນ <code>*</code> (ເຊັ່ນ <code>10x20</code>) ຈະນັບເປັນ ບົນ-ລ່າງ ອັດຕະໂນມັດ ບໍ່ຕ້ອງພິມ <code>ບລ</code> ເພີ່ມ.
+        <b>ຄັ່ນລາຄາດ້ວຍ x ຫຼື ×:</b> ຖ້າໃຊ້ <code>x</code> ຫຼື <code>×</code> ແທນ <code>*</code> (ເຊັ່ນ <code>10x20</code>, <code>10×20</code>) ຈະນັບເປັນ ບົນ-ລ່າງ ອັດຕະໂນມັດ ບໍ່ຕ້ອງພິມ <code>ບລ</code> ເພີ່ມ.
         ໃສ່ເລກ 3 ໂຕປົນຢູ່ໃນຊຸດດຽວກັນໄດ້ (ຄັ່ນດ້ວຍ <code>_</code> ກໍໄດ້) — ເລກ 3 ໂຕ ຈະໃຊ້ລາຄາ "ບົນ" (ຄ່າທຳອິດ) ຢ່າງດຽວ, ສ່ວນເລກ 2 ໂຕ ຈະໄດ້ທັງບົນ ແລະ ລ່າງ. ເຊັ່ນ
         <code>333 _11-22-32= 10x20</code> ≡ <code>333 11 22 32 = 10</code> ບວກ <code>11 22 32 = 20</code> (ລາຄາ 10 ເປັນລາຄາເລກ 3 ໂຕ 333 ແລະ ລາຄາບົນຂອງ 11 22 32, ລາຄາ 20 ເປັນລາຄາລ່າງຂອງ 11 22 32).
       </p>
@@ -1064,17 +1102,23 @@
       </div>
 
       <div id="tabPanelBoard" style="display:none;">
-    <p class="board-sub">ຕິດຕາມຍອດເງິນສະສົມແຕ່ລະເລກ ຂ້າມຫລາຍໆບີນ, ຕັ້ງເພດານເຕືອນ, ສົ່ງອອກ/ຕັດເລກໄດ້ — ໃຊ້ຂໍ້ມູນຈາກຊ່ອງ "ລາຍການເລກ + ລາຄາ" ຢູ່ເທິງນີ້ຮ່ວມກັນ</p>
+    <p class="board-sub">ສະກຸນເງິນອ່ານຈາກຊ່ອງ "ລາຍການເລກ + ລາຄາ" ເອງ (ໃສ່ ບາດ / ฿ / B ທ້າຍລາຄາ = ບາດ, ບໍ່ໃສ່ = ກີບ). ຕິດຕາມຍອດເງິນສະສົມແຕ່ລະເລກ ຂ້າມຫລາຍໆບີນ, ຕັ້ງເພດານເຕືອນ, ສົ່ງອອກ/ຕັດເລກໄດ້ — ໃຊ້ຂໍ້ມູນຈາກຊ່ອງ "ລາຍການເລກ + ລາຄາ" ຢູ່ເທິງນີ້ຮ່ວມກັນ</p>
 
     <div class="board-btn-row">
-      <select id="boardCurrencySelect" class="mono board-currency-select">
-        <option value="lak">ກີບ (LAK)</option>
-        <option value="thb">ບາດ (THB)</option>
-      </select>
       <button type="button" class="btn compact" id="boardAddBtn">➕ ເພີ່ມເຂົ້າຕາຕະລາງ</button>
     </div>
     <div class="admin-status" id="boardInputStatus"></div>
 
+    <div id="boardOverview">
+      <div class="bo-cards" id="boardOverviewCards"></div>
+      <div class="board-btn-row bo-controls">
+        <label for="boardSortSelect">ລຽງຕາມ</label>
+        <select id="boardSortSelect" class="mono board-currency-select"><option value="lak">ຍອດກີບ</option><option value="thb">ຍອດບາດ</option></select>
+      </div>
+      <div id="boardRankTables"></div>
+    </div>
+
+    <p class="board-sub" style="margin-top:14px;">ຈັດການເລກ / ເພດານ — ເລືອກ ສະກຸນເງິນ, ຈຳນວນໂຕ ແລະ ບົນ-ລ່າງ (ກົດຕົວເລກໃນຕາຕະລາງຂ້າງເທິງ ເພື່ອເປີດຈັດການໄດ້ເລີຍ)</p>
     <div class="board-tabs-row">
       <div class="board-tabs" id="boardCurrencyTabs">
         <button type="button" class="board-tab active" data-currency="lak">ກີບ (LAK)</button>
@@ -1083,6 +1127,10 @@
       <div class="board-tabs" id="boardDigitTabs">
         <button type="button" class="board-tab active" data-digits="2">ເລກ 2 ໂຕ</button>
         <button type="button" class="board-tab" data-digits="3">ເລກ 3 ໂຕ</button>
+      </div>
+      <div class="board-tabs" id="boardSideTabs">
+        <button type="button" class="board-tab active" data-side="top">ບົນ</button>
+        <button type="button" class="board-tab" data-side="bottom">ລ່າງ</button>
       </div>
     </div>
 
@@ -2865,7 +2913,7 @@
   }
 
   function parsePriceExpr(expr, literal){
-    var parts = expr.split(/[*xX]/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var parts = expr.split(/[*xX×]/).map(function(s){ return s.trim(); }).filter(Boolean);
     if(parts.length === 0) return null;
     var values = [];
     var total = 0;
@@ -2894,7 +2942,7 @@
   }
 
   var AMOUNT_ATOM_SRC = '\\d+(?:\\.\\d+)?\\s*(?:ລ້ານ(?:\\s*\\d+(?:\\.\\d+)?\\s*ແສນ)?|ແສນ)?';
-  var PRICE_LEAD_RE = new RegExp('^\\s*((?:' + AMOUNT_ATOM_SRC + ')(?:\\s*[*xX]\\s*(?:' + AMOUNT_ATOM_SRC + '))*)');
+  var PRICE_LEAD_RE = new RegExp('^\\s*((?:' + AMOUNT_ATOM_SRC + ')(?:\\s*[*xX×]\\s*(?:' + AMOUNT_ATOM_SRC + '))*)');
 
   function computePriceFromRight(rightStr){
     var leadMatch = rightStr.match(PRICE_LEAD_RE);
@@ -2908,7 +2956,7 @@
     if(expr === null) return null;
     // ໃຊ້ໂຕ "x"/"X" ຄັ່ນລາຄາ (ແທນ "*") = ໝາຍເຖິງລາຄາບົນ/ລ່າງອັດຕະໂນມັດ (ຄືກັນກັບໃສ່ "ບລ")
     // ໂດຍບໍ່ຕ້ອງພິມ ບລ/ບົນລ່າງ ເພີ່ມ. ໃຊ້ "*" ຄືເກົ່າ (ລວມລາຄາເປັນກ້ອນດຽວ, ບໍ່ແຍກບົນ/ລ່າງ).
-    var usedX = /[xX]/.test(leadMatch[1]);
+    var usedX = /[xX×]/.test(leadMatch[1]);
     return { value: expr.total, parts: expr.parts, note: note, usedX: usedX };
   }
 
@@ -3145,7 +3193,8 @@
         rows.push({
           number: num, lineNo: e.lineNo, raw: e.raw, unitValue: e.unitValue,
           occurrences: occurrences, subtotal: subtotal, banned: banned,
-          topValue: topValue, bottomValue: bottomValue, currency: e.currency || 'lak'
+          topValue: topValue, bottomValue: bottomValue, currency: e.currency || 'lak',
+          parts: e.parts, isBonLang: !!e.isBonLang, isBottomOnly: !!e.isBottomOnly
         });
       }
     }
@@ -4307,7 +4356,10 @@
 
   function boardDefaultState(){
     return {
+      // amounts = ຕາຕະລາງ "ບົນ" (ຂໍ້ມູນເກົ່າທີ່ເກັບແບບລວມບົນ+ລ່າງ ກ່ອນແຍກ ຈະຢູ່ໃນ amounts ນີ້),
+      // bottoms = ຕາຕະລາງ "ລ່າງ" (ເລກ 2 ໂຕ ເທົ່ານັ້ນ — ເລກ 3 ໂຕ ບໍ່ມີລ່າງ)
       amounts: { lak: {2:{}, 3:{}}, thb: {2:{}, 3:{}} },
+      bottoms: { lak: {2:{}, 3:{}}, thb: {2:{}, 3:{}} },
       limits: { lak2:null, lak3:null, thb2:null, thb3:null },
       history: []
     };
@@ -4316,6 +4368,7 @@
   function boardSanitize(parsed, def){
     var st = {
       amounts: (parsed && parsed.amounts) || def.amounts,
+      bottoms: (parsed && parsed.bottoms) || def.bottoms,
       limits: (parsed && parsed.limits) || def.limits,
       history: (parsed && parsed.history) || []
     };
@@ -4323,6 +4376,9 @@
       if(!st.amounts[c]) st.amounts[c] = {2:{},3:{}};
       if(!st.amounts[c][2]) st.amounts[c][2] = {};
       if(!st.amounts[c][3]) st.amounts[c][3] = {};
+      if(!st.bottoms[c]) st.bottoms[c] = {2:{},3:{}};
+      if(!st.bottoms[c][2]) st.bottoms[c][2] = {};
+      if(!st.bottoms[c][3]) st.bottoms[c][3] = {};
     });
     if(st.history.length > 500) st.history = st.history.slice(0, 500);
     return st;
@@ -4479,37 +4535,168 @@
   }
 
   // ຄິດໄລ່ຂໍ້ຄວາມທີ່ພິມ ດ້ວຍຕົວອ່ານອັນດຽວກັບໜ້າຫລັກ (parseAll) — ໃຊ້ bannedInput ຂອງໜ້າຫລັກຮ່ວມກັນ
+  // ແຍກຍອດ "ບົນ" ແລະ "ລ່າງ" ອອກຈາກກັນ (ໃຊ້ topValue/bottomValue ຂອງແຕ່ລະແຖວ — ຖ້າພິມລາຄາແບບ 50×30
+  // ຄື ບົນ 50 / ລ່າງ 30). ເລກ 3 ໂຕ ມີສະເພາະ "ບົນ".
   function aggregateBoardText(text){
     var bannedInput = document.getElementById('bannedInput');
     var bannedTokens = bannedInput ? parseNumberTokens(bannedInput.value) : [];
     var bannedSet = new Set(bannedTokens);
     var result = parseAll(text, bannedSet);
-    var agg = {2:{}, 3:{}};
+    // ສະກຸນເງິນຖືກກຳນົດຈາກຂໍ້ຄວາມແຕ່ລະແຖວ (ຕົວຢ່າງ "= 5*5 B" / "฿" / "ບາດ" = ບາດ, ບໍ່ມີ = ກີບ)
+    // ບໍ່ຕ້ອງເລືອກສະກຸນເງິນແຍກຕ່າງຫາກ.
+    var agg = {
+      lak: { top:{2:{},3:{}}, bottom:{2:{},3:{}} },
+      thb: { top:{2:{},3:{}}, bottom:{2:{},3:{}} }
+    };
     result.rows.forEach(function(r){
       if(r.banned) return;
       var len = r.number.length;
       if(len !== 2 && len !== 3) return; // ຕາຕະລາງເລກຮອງຮັບສະເພາະ 2 ຫຼື 3 ໂຕ
-      agg[len][r.number] = (agg[len][r.number] || 0) + r.subtotal;
+      var cur = (r.currency === 'thb') ? 'thb' : 'lak';
+      var t = r.topValue || 0, bt = (len === 2) ? (r.bottomValue || 0) : 0;
+      // ລາຄາ 2 ຄ່າ ແບບ "5*5" (ບໍ່ມີ ບລ/x) ສຳລັບເລກ 2 ໂຕ: ຄ່າທຳອິດ = ບົນ, ຄ່າທີ 2 = ລ່າງ
+      // (ກ່ອນນີ້ຖືກລວມເປັນບົນຢ່າງດຽວ ເຮັດໃຫ້ເລກລ່າງບໍ່ລົງຕາຕະລາງ). ຍອດລວມເທົ່າເດີມ.
+      if(len === 2 && !r.isBonLang && !r.isBottomOnly && r.parts && r.parts.length === 2){
+        t = r.parts[0]; bt = r.parts[1];
+      }
+      if(t > 0) agg[cur].top[len][r.number] = (agg[cur].top[len][r.number] || 0) + t;
+      if(bt > 0) agg[cur].bottom[len][r.number] = (agg[cur].bottom[len][r.number] || 0) + bt;
     });
     return { agg: agg, warnings: result.warnings };
   }
+  function boardCountAggNumbers(agg, onlyCur){
+    var n = 0;
+    ['lak','thb'].forEach(function(cur){
+      if(onlyCur && onlyCur !== cur) return;
+      [2,3].forEach(function(len){
+        var seen = {};
+        Object.keys(agg[cur].top[len]).forEach(function(k){ seen[k] = 1; });
+        Object.keys(agg[cur].bottom[len]).forEach(function(k){ seen[k] = 1; });
+        n += Object.keys(seen).length;
+      });
+    });
+    return n;
+  }
 
-  function mergeIntoBoard(currency, agg){
+  function mergeIntoBoard(agg){
     var st = loadBoardState();
-    [2,3].forEach(function(len){
-      var bucket = agg[len];
-      Object.keys(bucket).forEach(function(num){
-        var cur = st.amounts[currency][len][num] || 0;
-        st.amounts[currency][len][num] = cur + bucket[num];
+    ['lak','thb'].forEach(function(currency){
+      [2,3].forEach(function(len){
+        Object.keys(agg[currency].top[len]).forEach(function(num){
+          st.amounts[currency][len][num] = (st.amounts[currency][len][num] || 0) + agg[currency].top[len][num];
+        });
+        Object.keys(agg[currency].bottom[len]).forEach(function(num){
+          st.bottoms[currency][len][num] = (st.bottoms[currency][len][num] || 0) + agg[currency].bottom[len][num];
+        });
       });
     });
     saveBoardState();
     syncBoardToServer();
   }
 
+  // ---------- ຕາຕະລາງ ບົນ / ລ່າງ ແຍກກັນ ----------
+  var boardCurrentSide = 'top';
+  var boardSortBy = 'lak';
+  var boardTopN = 10;
+  function boardSideBucket(st, side, currency, digits){
+    var src = (side === 'bottom') ? st.bottoms : st.amounts;
+    if(!src[currency]) src[currency] = {2:{},3:{}};
+    if(!src[currency][digits]) src[currency][digits] = {};
+    return src[currency][digits];
+  }
+  function boardCurBucket(st){ return boardSideBucket(st, boardCurrentSide, boardCurrentCurrency, boardCurrentDigits); }
+  function boardSideTotal(st, side, currency){
+    var t = 0;
+    [2,3].forEach(function(len){
+      var b = boardSideBucket(st, side, currency, len);
+      Object.keys(b).forEach(function(k){ t += (b[k] > 0 ? b[k] : 0); });
+    });
+    return t;
+  }
+  // 1 ແຖວຕໍ່ 1 ເລກ: ບົນ-ກີບ, ລ່າງ-ກີບ, ບົນ-ບາດ, ລ່າງ-ບາດ ຢູ່ແຖວດຽວກັນ (ລຽງຕາມຍອດລວມ ບົນ + ລ່າງ ຂອງສະກຸນທີ່ເລືອກ)
+  function boardRankRows(st, len){
+    var tl = boardSideBucket(st, 'top', 'lak', len), bl = boardSideBucket(st, 'bottom', 'lak', len);
+    var tb = boardSideBucket(st, 'top', 'thb', len), bb = boardSideBucket(st, 'bottom', 'thb', len);
+    var seen = {};
+    [tl, bl, tb, bb].forEach(function(bk){ Object.keys(bk).forEach(function(k){ if(bk[k] > 0) seen[k] = 1; }); });
+    function v(bk, n){ return bk[n] > 0 ? bk[n] : 0; }
+    var rows = Object.keys(seen).map(function(n){
+      var r = { num:n, tl:v(tl,n), bl:v(bl,n), tb:v(tb,n), bb:v(bb,n) };
+      r.lak = r.tl + r.bl; r.thb = r.tb + r.bb;
+      return r;
+    });
+    var other = (boardSortBy === 'thb') ? 'lak' : 'thb';
+    rows.sort(function(x, y){
+      if(y[boardSortBy] !== x[boardSortBy]) return y[boardSortBy] - x[boardSortBy];
+      if(y[other] !== x[other]) return y[other] - x[other];
+      return x.num < y.num ? -1 : 1;
+    });
+    return rows;
+  }
+  function boardLimitClass(amt, limit){
+    if(!(limit > 0) || !(amt > 0)) return '';
+    var r = amt / limit;
+    return r >= 1 ? ' bo-danger' : (r >= 0.8 ? ' bo-warn' : '');
+  }
+  function boardRankTableHtml(st, len, withFullBtn){
+    var rows = boardRankRows(st, len);
+    var shown = boardTopN > 0 ? rows.slice(0, boardTopN) : rows;
+    var limLak = st.limits['lak' + len], limThb = st.limits['thb' + len];
+    var showBottom = (len === 2); // ເລກ 3 ໂຕ ມີສະເພາະ "ບົນ"
+    var heading = 'ເລກ ' + len + ' ໂຕ ຍອດສູງສຸດ ' + (boardTopN > 0 ? (boardTopN + ' ອັນດັບ') : 'ທັງໝົດ');
+    var sub = showBottom
+      ? ('ລຽງຕາມຍອດ' + (boardSortBy === 'thb' ? 'ບາດ' : 'ກີບ') + ' ບົນ + ລ່າງ')
+      : ('ລຽງຕາມຍອດ' + (boardSortBy === 'thb' ? 'ບາດ' : 'ກີບ') + ' (ມີສະເພາະ ບົນ)');
+    var fullBtn = withFullBtn
+      ? '<button type="button" class="bo-full-btn">' + (boardTopN > 0 ? 'ເບິ່ງລາຍງານເຕັມ' : 'ຍໍ້ເປັນ Top 10') + '</button>' : '';
+    var head = '<div class="bo-head"><div><div class="bo-table-title">' + heading + '</div><div class="bo-table-sub">' + sub + '</div></div>' + fullBtn + '</div>';
+    if(rows.length === 0){
+      return '<div class="bo-table-wrap">' + head + '<div class="empty-note">ຍັງບໍ່ມີຂໍ້ມູນ</div></div>';
+    }
+    function cell(cur, side, num, amt, lim){
+      var attrs = amt > 0 ? (' data-cur="' + cur + '" data-num="' + num + '" data-digits="' + len + '" data-side="' + side + '"') : '';
+      return '<td class="right mono bo-amt' + (amt > 0 ? ' bo-click' : ' bo-zero') + boardLimitClass(amt, lim) + '"' + attrs + '>' + (amt > 0 ? KIP(amt) : '-') + '</td>';
+    }
+    var body = shown.map(function(r, i){
+      return '<tr><td class="bo-rank">' + (i + 1) + '</td><td class="mono bo-num">' + r.num + '</td>' +
+        cell('lak', 'top', r.num, r.tl, limLak) +
+        (showBottom ? cell('lak', 'bottom', r.num, r.bl, limLak) : '') +
+        cell('thb', 'top', r.num, r.tb, limThb) +
+        (showBottom ? cell('thb', 'bottom', r.num, r.bb, limThb) : '') + '</tr>';
+    }).join('');
+    var thead = '<tr><th>ອັນດັບ</th><th>ເລກ</th><th class="right">ບົນ ກີບ</th>' + (showBottom ? '<th class="right">ລ່າງ ກີບ</th>' : '') +
+      '<th class="right">ບົນ ບາດ</th>' + (showBottom ? '<th class="right">ລ່າງ ບາດ</th>' : '') + '</tr>';
+    var more = (boardTopN > 0 && rows.length > boardTopN) ? '<div class="bo-more">ສະແດງ ' + boardTopN + ' ຈາກ ' + rows.length + ' ເລກ</div>' : '';
+    return '<div class="bo-table-wrap">' + head + '<div class="bo-scroll"><table class="bo-table"><thead>' + thead + '</thead><tbody>' + body + '</tbody></table></div>' + more + '</div>';
+  }
+  function boardRenderOverview(){
+    var st = loadBoardState();
+    var cards = document.getElementById('boardOverviewCards');
+    var tables = document.getElementById('boardRankTables');
+    if(!cards || !tables) return;
+    function card(label, unit, cur){
+      var top = boardSideTotal(st, 'top', cur), bot = boardSideTotal(st, 'bottom', cur);
+      return '<div class="bo-card"><div class="bo-card-lbl">' + label + '</div>' +
+        '<div class="bo-card-val mono">' + KIP(top + bot) + ' <span>' + unit + '</span></div>' +
+        '<div class="bo-card-sub"><span>ບົນ</span><b class="mono">' + KIP(top) + '</b></div>' +
+        '<div class="bo-card-sub"><span>ລ່າງ</span><b class="mono">' + KIP(bot) + '</b></div></div>';
+    }
+    cards.innerHTML = card('ຍອດລວມ (ກີບ)', 'ກີບ', 'lak') + card('ຍອດລວມ (ບາດ)', 'ບາດ', 'thb');
+    tables.innerHTML = boardRankTableHtml(st, 2, true) + boardRankTableHtml(st, 3, false);
+  }
+  function boardSyncTabsUI(){
+    function mark(sel, attr, val){
+      var els = document.querySelectorAll(sel + ' .board-tab');
+      for(var i=0;i<els.length;i++){ els[i].classList.toggle('active', els[i].getAttribute(attr) === val); }
+    }
+    mark('#boardCurrencyTabs', 'data-currency', boardCurrentCurrency);
+    mark('#boardDigitTabs', 'data-digits', boardCurrentDigits);
+    mark('#boardSideTabs', 'data-side', boardCurrentSide);
+  }
+
   function boardComputeStats(currency, digits){
     var st = loadBoardState();
-    var bucket = st.amounts[currency][digits] || {};
+    var bucket = boardSideBucket(st, boardCurrentSide, currency, digits);
     var keys = Object.keys(bucket).filter(function(k){ return bucket[k] > 0; });
     var total = 0, top = null, topAmt = -1;
     keys.forEach(function(k){
@@ -4539,14 +4726,16 @@
 
   function boardRenderGrid(){
     var st = loadBoardState();
-    var bucket = st.amounts[boardCurrentCurrency][boardCurrentDigits] || {};
+    var bucket = boardCurBucket(st);
     var limit = st.limits[boardCurrentCurrency + boardCurrentDigits];
     var gridEl = document.getElementById('boardGrid');
     if(!gridEl) return;
     // ສະແດງສະເພາະເລກທີ່ມີການເພີ່ມ (ຍອດ > 0) ບໍ່ຕ້ອງໂຊວ໌ຄົບ 100/1000 ຊ່ອງ
     var nums = Object.keys(bucket).filter(function(k){ return (bucket[k] || 0) > 0; }).sort();
     if(nums.length === 0){
-      gridEl.innerHTML = '<div class="empty-note" style="grid-column:1/-1;">ຍັງບໍ່ມີເລກໃນຕາຕະລາງນີ້ — ພິມເລກ+ລາຄາຂ້າງເທິງ ແລ້ວກົດ "ເພີ່ມເຂົ້າຕາຕະລາງ"</div>';
+      gridEl.innerHTML = '<div class="empty-note" style="grid-column:1/-1;">' + ((boardCurrentSide === 'bottom' && boardCurrentDigits === '3')
+        ? 'ເລກ 3 ໂຕ ບໍ່ມີຝັ່ງ "ລ່າງ" — ເບິ່ງຝັ່ງ "ບົນ"'
+        : 'ຍັງບໍ່ມີເລກໃນຕາຕະລາງນີ້ — ພິມເລກ+ລາຄາຂ້າງເທິງ ແລ້ວກົດ "ເພີ່ມເຂົ້າຕາຕະລາງ"') + '</div>';
       return;
     }
     var parts = nums.map(function(num){
@@ -4585,7 +4774,7 @@
       var timeLabel = isNaN(d.getTime()) ? String(h.time) : (pad2(d.getDate()) + '/' + pad2(d.getMonth()+1) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
       return '<tr>' +
         '<td class="mono">' + escapeHtml(timeLabel) + '</td>' +
-        '<td class="mono">' + escapeHtml(h.number) + '</td>' +
+        '<td class="mono">' + escapeHtml(h.number) + (h.side === 'bottom' ? ' (ລ່າງ)' : '') + '</td>' +
         '<td>' + (h.type === 'export' ? 'ສົ່ງອອກ' : 'ລົບ') + '</td>' +
         '<td class="right mono">' + KIP(h.amount) + '</td>' +
         '<td>' + escapeHtml((h.currency || 'lak').toUpperCase()) + '</td>' +
@@ -4596,6 +4785,7 @@
   }
 
   function boardRenderAll(){
+    boardRenderOverview();
     boardRenderGrid();
     boardRenderStats();
     boardRenderHistory();
@@ -4603,7 +4793,7 @@
 
   function boardOpenExportForm(num){
     var st = loadBoardState();
-    var bucket = st.amounts[boardCurrentCurrency][boardCurrentDigits] || {};
+    var bucket = boardCurBucket(st);
     var amt = bucket[num] || 0;
     var numEl = document.getElementById('boardExportNumber');
     var curEl = document.getElementById('boardExportCurrent');
@@ -4611,7 +4801,7 @@
     var recipientEl = document.getElementById('boardExportRecipient');
     var statusEl = document.getElementById('boardExportStatus');
     var formEl = document.getElementById('boardExportForm');
-    if(numEl) numEl.textContent = num;
+    if(numEl) numEl.textContent = num + (boardCurrentSide === 'bottom' ? ' (ລ່າງ)' : ' (ບົນ)');
     if(curEl) curEl.textContent = KIP(amt) + (boardCurrentCurrency === 'thb' ? ' ບາດ' : ' ກີບ');
     if(amountEl) amountEl.value = '';
     if(recipientEl) recipientEl.value = '';
@@ -4629,11 +4819,11 @@
     var recipient = (document.getElementById('boardExportRecipient').value || '').trim();
     if(!amount || amount <= 0){ if(statusEl) statusEl.textContent = 'ກະລຸນາໃສ່ຈຳນວນເງິນ'; return; }
     var st = loadBoardState();
-    var bucket = st.amounts[boardCurrentCurrency][boardCurrentDigits];
+    var bucket = boardCurBucket(st);
     var cur = bucket[num] || 0;
     if(amount > cur){ if(statusEl) statusEl.textContent = 'ຈຳນວນເງິນເກີນຍອດປັດຈຸບັນ (' + KIP(cur) + ')'; return; }
     bucket[num] = cur - amount;
-    st.history.unshift({ time: new Date().toISOString(), number: num, digits: boardCurrentDigits, currency: boardCurrentCurrency, amount: amount, recipient: recipient, type: 'export' });
+    st.history.unshift({ time: new Date().toISOString(), number: num, digits: boardCurrentDigits, currency: boardCurrentCurrency, side: boardCurrentSide, amount: amount, recipient: recipient, type: 'export' });
     saveBoardState();
     syncBoardToServer();
     if(statusEl) statusEl.textContent = '✅ ສົ່ງອອກສຳເລັດ';
@@ -4647,10 +4837,10 @@
     if(!num) return;
     if(!confirm('ລົບຍອດເງິນຂອງເລກ ' + num + ' ໃຫ້ເປັນ 0?')) return;
     var st = loadBoardState();
-    var bucket = st.amounts[boardCurrentCurrency][boardCurrentDigits];
+    var bucket = boardCurBucket(st);
     var cur = bucket[num] || 0;
     bucket[num] = 0;
-    st.history.unshift({ time: new Date().toISOString(), number: num, digits: boardCurrentDigits, currency: boardCurrentCurrency, amount: cur, recipient: '', type: 'remove' });
+    st.history.unshift({ time: new Date().toISOString(), number: num, digits: boardCurrentDigits, currency: boardCurrentCurrency, side: boardCurrentSide, amount: cur, recipient: '', type: 'remove' });
     saveBoardState();
     syncBoardToServer();
     boardRenderAll();
@@ -4701,12 +4891,43 @@
         boardRenderAll();
       });
     }
+    var sideTabs = document.querySelectorAll('#boardSideTabs .board-tab');
+    for(var si=0; si<sideTabs.length; si++){
+      sideTabs[si].addEventListener('click', function(){
+        boardCurrentSide = this.getAttribute('data-side');
+        boardSyncTabsUI();
+        boardRenderAll();
+      });
+    }
+    var sortSel = document.getElementById('boardSortSelect');
+    if(sortSel) sortSel.addEventListener('change', function(){ boardSortBy = sortSel.value; boardRenderOverview(); });
+    var topNSel = document.getElementById('boardTopNSelect');
+    if(topNSel) topNSel.addEventListener('change', function(){ boardTopN = parseInt(topNSel.value, 10) || 0; boardRenderOverview(); });
+    var rankWrap = document.getElementById('boardRankTables');
+    if(rankWrap){
+      rankWrap.addEventListener('click', function(e){
+        var fullBtn = e.target.closest ? e.target.closest('.bo-full-btn') : null;
+        if(fullBtn){ boardTopN = boardTopN > 0 ? 0 : 10; boardRenderOverview(); return; }
+        var cell = e.target.closest ? e.target.closest('.bo-click') : null;
+        if(!cell) return;
+        boardCurrentCurrency = cell.getAttribute('data-cur');
+        boardCurrentDigits = cell.getAttribute('data-digits');
+        boardCurrentSide = cell.getAttribute('data-side');
+        boardSyncTabsUI();
+        boardSyncLimitInput();
+        boardRenderAll();
+        boardOpenExportForm(cell.getAttribute('data-num'));
+        var f = document.getElementById('boardExportForm');
+        if(f && f.scrollIntoView) f.scrollIntoView({ behavior:'smooth', block:'center' });
+      });
+    }
     var digitTabs = document.querySelectorAll('#boardDigitTabs .board-tab');
     for(var k=0;k<digitTabs.length;k++){
       digitTabs[k].addEventListener('click', function(){
         for(var m=0;m<digitTabs.length;m++){ digitTabs[m].classList.remove('active'); }
         this.classList.add('active');
         boardCurrentDigits = this.getAttribute('data-digits');
+        if(boardCurrentDigits === '3' && boardCurrentSide === 'bottom'){ boardCurrentSide = 'top'; boardSyncTabsUI(); }
         boardSyncLimitInput();
         boardRenderAll();
       });
@@ -4741,16 +4962,18 @@
         var statusEl = document.getElementById('boardInputStatus');
         var text = textEl ? textEl.value : '';
         if(!text || !text.trim()){ if(statusEl) statusEl.textContent = 'ຍັງບໍ່ໄດ້ພິມຫຍັງ — ພິມຢູ່ຊ່ອງ "ລາຍການເລກ + ລາຄາ" ຢູ່ເທິງນີ້'; return; }
-        var currencySelect = document.getElementById('boardCurrencySelect');
-        var currency = currencySelect ? currencySelect.value : 'lak';
         var res = aggregateBoardText(text);
-        var totalNums = Object.keys(res.agg[2]).length + Object.keys(res.agg[3]).length;
+        var totalNums = boardCountAggNumbers(res.agg);
         if(totalNums === 0){
           if(statusEl) statusEl.textContent = 'ບໍ່ພົບເລກທີ່ຄິດໄລ່ໄດ້ — ກວດຮູບແບບການພິມ' + (res.warnings.length ? (' (' + res.warnings[0] + ')') : '');
           return;
         }
-        mergeIntoBoard(currency, res.agg);
-        if(statusEl) statusEl.textContent = '✅ ເພີ່ມ ' + totalNums + ' ເລກ ເຂົ້າຕາຕະລາງ (' + currency.toUpperCase() + ') ແລ້ວ';
+        mergeIntoBoard(res.agg);
+        var nLak = boardCountAggNumbers(res.agg, 'lak'), nThb = boardCountAggNumbers(res.agg, 'thb');
+        var parts = [];
+        if(nLak > 0) parts.push(nLak + ' ເລກ ກີບ');
+        if(nThb > 0) parts.push(nThb + ' ເລກ ບາດ');
+        if(statusEl) statusEl.textContent = '✅ ເພີ່ມເຂົ້າຕາຕະລາງແລ້ວ: ' + parts.join(' + ');
         boardRenderAll();
       });
     }
